@@ -97,6 +97,20 @@
 \@ifundefined{example}{\newtheorem{example}[theorem]{Example}}{}
 \@ifundefined{remark}{\newtheorem{remark}[theorem]{Remark}}{}
 \@ifundefined{sublemma}{\newtheorem{sublemma}[theorem]{Lemma}}{}
+% cleveref: the LaTeX releases of 2025 (e.g. 2025-11-01, as in TeX Live 2025 and early TeX Live 2026)
+% record a label in an environment sharing the theorem counter as a "theorem", so \cref printed
+% e.g. "Theorem 2.5" for Definition 2.5. Inside each such environment we tell cleveref the right
+% name; this is the workaround from latex3/latex2e#1690, and harmless on older and newer releases.
+\AddToHook{env/lemma/begin}{\crefalias{theorem}{lemma}}
+\AddToHook{env/proposition/begin}{\crefalias{theorem}{proposition}}
+\AddToHook{env/corollary/begin}{\crefalias{theorem}{corollary}}
+\AddToHook{env/definition/begin}{\crefalias{theorem}{definition}}
+\AddToHook{env/conjecture/begin}{\crefalias{theorem}{conjecture}}
+\AddToHook{env/fact/begin}{\crefalias{theorem}{fact}}
+\AddToHook{env/claim/begin}{\crefalias{theorem}{claim}}
+\AddToHook{env/subclaim/begin}{\crefalias{theorem}{subclaim}}
+\AddToHook{env/example/begin}{\crefalias{theorem}{example}}
+\AddToHook{env/remark/begin}{\crefalias{theorem}{remark}}
 \else
 \newcommand\@thmheadfont{\bfseries}
 \theoremstyle{plain}

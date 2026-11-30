@@ -7,9 +7,9 @@ We are now ready to describe the main subject of this paper, which is  the equat
 (f\comp{}g)\comp{}h \equiv f\comp(g\comp{}h).
 \end{align*}
 These axioms are required to be sound, which means that both sides have the same \kl{denotation} for every choice of terms for the variables (in the above axiom, the variables are $f$, $g$ and $h$). 
-We also want the axioms to be complete, which means that if two terms have the same denotation, then their equality can be proved using the axioms. When we say that an equality $f \equiv g$ can be proved by some set of axioms, we understand $\equiv$ to be the least equivalence relation $\equiv$ that contains the axioms and which is stable under applying the four combinators in our system: composition and functoriality of coproducts,  products, and lists.
+We also want the axioms to be complete, which means that if two terms have the same denotation, then their equality can be proved using the axioms. When we say that an equality $f \equiv g$ can be proved by some set of axioms, we understand $\equiv$ to be the least equivalence relation that contains the axioms and which is stable under applying the four combinators in our system: composition and functoriality of coproducts,  products, and lists.
 
-To avoid simply adding an axiom $f \equiv g$ for all pairs of terms with the same denotation\footnote{Such a trivial axiomatisation would still be decidable, since as discussed in \cref{sec:intro}, equivalence is decidable for \kl{rational functions}.}, we want to find an axiomatisation which is finitary, as stated in the following, main result of this paper.
+To avoid simply adding an axiom $f \equiv g$ for all pairs of terms with the same denotation\footnote{Such a trivial axiomatisation would still be decidable, since as discussed in \cref{sec:intro}, equivalence is decidable for \kl{rational functions}.}, we want to find an axiomatisation which is finitary, as stated in the following main result of this paper.
 
 % lax begin Lax149335.FiniteAxiomatisation
 \begin{theorem}[Finitary axiomatisation]\label{thm:main}
@@ -61,7 +61,7 @@ A^* \arrow[r, "f^*"'] & B^*
 \qquad \text{commutes for every rational term } A \xrightarrow{f} B.
 \]
 In the diagram, the input functor (which is $(-)^{**}$ in this case) is applied to the term $f$ at the top, and the output functor (which is $(-)^*$ in this case) is applied to the term at the bottom. 
-For some \kl{atomic term}, such as $\assoclterm$, there is more than one \kl{type} parameter. In this case, the naturality axiom involves multiple terms, one for each type parameter, as follows:
+For some \kl{atomic terms}, such as $\assoclterm$, there is more than one \kl{type} parameter. In this case, the naturality axiom involves multiple terms, one for each type parameter, as follows:
 \[
 \begin{tikzcd}[column sep=huge]
     A_1 \times (A_2 \times A_3) \arrow[r, "f_1 \times (f_2 \times f_3)"] \arrow[d, "\assoclterm"'] & B_1 \times (B_2 \times B_3) \arrow[d, "\assoclterm"] \\
@@ -90,9 +90,8 @@ whose \kl{denotation} injects $A$ and $B$ into the coproduct $A+B$ and then conc
 
 The most interesting case is the inverse of the group prefix multiplication. Rather than deriving this inverse in our system (which we do in \appref{def:unprefterm}), it will be more readable to write the explicit formula:
 \begin{align*}
-[(a_1,g_1),\ldots,(a_n,g_n)] \in (A \times G)^* \xmapsto{\sem{\unprefterm}}  [(a_1, g_1), (a_2,g_1^{-1} g_2), \ldots, (a_n,g_{n-1}^{-1} g_n)] \in (A \times G)^*,
+[(a_1,g_1),\ldots,(a_n,g_n)] \in (A \times G)^* \xmapsto{\sem{\unprefterm}}  [(a_1, g_1), (a_2,g_1^{-1} g_2), \ldots, (a_n,g_{n-1}^{-1} g_n)] \in (A \times G)^*.
 \end{align*}
-in which $g_0$ is the identity element of the group $G$.
 This function is rational:  the $i$-th group element in the  output depends on the group elements attached to the $i$-th and $(i-1)$-th input letters. Since the group is finite, the function  can be computed by a transducer which remembers the previous group element in its state. Therefore, by the completeness result from Theorem~\ref{thm:atomics-and-combinators-completeness}, the function $\sem{\unprefterm}$ can be expressed in our system, even without using the group prefix multiplication. 
 % lax end
 
@@ -124,7 +123,7 @@ Let us now present the remaining axioms that do not involve the list \kl{type} c
 \end{axiom}
 In other words, the type $\onetype$ is terminal in the \kl{category of rational terms}.
 
-Next, we have an axiom which describes the behaviour of the codiagonal. These correspond to the $\beta$ and $\eta$ rules in \cite[Section 4]{10.1007/BFb0014052}; together, they ensure that \kl{copairing} behaves as expected.
+Next, we have an axiom which describes the behaviour of the codiagonal. Its equations correspond to the $\beta$ and $\eta$ rules in \cite[Section 4]{10.1007/BFb0014052}; together, they ensure that \kl{copairing} behaves as expected.
 \begin{axiom}
         \label{ax:eval-codiag}
         \begin{casesright}
@@ -137,7 +136,7 @@ Apart from that, we need axioms about associativity of $\times$. Naturality and 
 \begin{axiom}\label{ax:pentagon}
     \myunderbrace{(\idterm \times \assoclterm)\comp \assoclterm\comp (\assoclterm \times \idterm) \equiv \assoclterm\comp \assoclterm}{both sides have type $A \times (B \times (C \times D)) \to ((A \times B) \times C) \times D$.}
 \end{axiom}
-Together with the pentagon, to make sure that product associativity interacts properly with projections, we also add the standard Mac Lane's triangle axiom \cite[VII.1(7)]{MacLane1971}:
+Together with the pentagon, to make sure that product associativity interacts properly with projections, we also add Mac Lane's standard triangle axiom \cite[VII.1(7)]{MacLane1971}:
 \begin{axiom}\label{ax:triangle}
     \begin{tikzcd}[ampersand replacement=\&, column sep=small]
         A \times \left( \onetype \times C \right)
@@ -149,7 +148,7 @@ Together with the pentagon, to make sure that product associativity interacts pr
         \& A \times C
     \end{tikzcd}
 \end{axiom}
-Axioms \ref{ax:pentagon} and \ref{ax:triangle}, together with naturality and isomorphism axioms for $\assoclterm, \assocrterm$, give exactly the data of a (not necessarily symmetric) monoidal category in the sense of Mac Lane~\cite[VII.1]{MacLane1971}. By a construction in the spirit of the redundancy result of Kelly~\cite{Kelly1964}, we can derive the ``unit on the left or right'' versions of the triangle. Moreover, adding naturality of projections, in \appref{sec:projections-coherence-laws} we are able to strenghten them into what we call \intro{projections coherence laws}, where the discarded unit is replaced with an arbitrary type.
+Axioms \ref{ax:pentagon} and \ref{ax:triangle}, together with naturality and isomorphism axioms for $\assoclterm, \assocrterm$, give exactly the data of a (not necessarily symmetric) monoidal category in the sense of Mac Lane~\cite[VII.1]{MacLane1971}. By a construction in the spirit of the redundancy result of Kelly~\cite{Kelly1964}, we can derive the ``unit on the left or right'' versions of the triangle. Moreover, adding naturality of projections, in \appref{sec:projections-coherence-laws} we are able to strengthen them into what we call \intro{projections coherence laws}, where the discarded unit is replaced with an arbitrary type.
 
 Combined with the isomorphism axioms for distributivity, our listless fragment becomes an instance of what is called a \emph{bimonoidal category}~\cite{Laplaza1972a,Laplaza1972b,Kelly1974} (the case of a rig category in which the multiplicative structure $\times$ is not required to be symmetric), except that in our setting $+$ has no zero object and $\times$ additionally has a terminal (rather than merely two-sided unital) unit, giving the projections $\fstterm,\sndterm$. See also~\cite{Labella2003} for a treatment of categories with sums and a (possibly nonsymmetric) right-distributive tensor product, including normal forms for morphisms, which is close in spirit to parts of our reasoning in \appref{sec:appendix-reduction-to-simple}.
 
@@ -229,7 +228,7 @@ The following axiom says that if we take a list of empty lists and concatenate i
 
 \newcommand{\mybin}{\left(\onetype + \onetype\right)}
 
-The last two axioms are about $\shiftrterm$ and the \intro{bundle term} $\bundleterm : A^* \to (A \times A)^* \times (\onetype + A)$, which groups the elements of a list into consecutive pairs, followed by the last element if the length of the list is odd. Similarly as for $\unprefterm$, rather than giving this term in our syntax (which we do in \appref{def:bundle-term}, using prefix multiplication for the cyclic group of order two), we write the explicit formula for its \kl{denotation}:
+The last two axioms are about $\shiftrterm$ and the \intro{bundle term} $\bundleterm : A^* \to (A \times A)^* \times (\onetype + A)$, which groups the elements of a list into consecutive pairs, followed by the last element if the length of the list is odd. As for $\unprefterm$, rather than giving this term in our syntax (which we do in \appref{def:bundle-term}, using prefix multiplication for the cyclic group of order two), we write the explicit formula for its \kl{denotation}:
 \begin{align*}
     [a_1,\ldots,a_n] \xmapsto{\sem{\bundleterm}}
     \begin{cases}

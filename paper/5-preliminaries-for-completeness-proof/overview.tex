@@ -15,7 +15,7 @@ To simplify notation, instead of having a separate name for every such operation
 \begin{align*}
 F(A) = ((A+A)^* \times (A+ \onetype))^*.
 \end{align*}
-The \emph{concatenation map of type $F(A) \to A^*$}, denoted using the tail arrow notation $F(A) \concmap A^*$ is defined by induction on the structure of $F$ as follows:
+The \emph{concatenation map of type $F(A) \to A^*$}, denoted using the tail arrow notation $F(A) \concmap A^*$, is defined by induction on the structure of $F$ as follows:
 \begin{align*}
     A \concmap A^*              & \quad \eqdef \quad  \pureterm                                         \\
     F_1(A) + F_2(A) \concmap A^*      & \quad \eqdef \quad  \either {(F_1(A) \concmap A^*)} {(F_2(A) \concmap A^*)} \\
@@ -23,7 +23,7 @@ The \emph{concatenation map of type $F(A) \to A^*$}, denoted using the tail arro
     F(A)^* \concmap A^*            & \quad \eqdef \quad \hom{\left( F(A) \concmap A^* \right)}                               \\
     \onetype \concmap A^*       & \quad \eqdef \quad [],
 \end{align*}
-where $f \odot g$ is syntactic sugar for $(f \times g)\comp \binconcatterm$ and $\hom f$ is syntactic sugar for $f^*\comp\concatterm$, similarly as in the definition of \kl{simple terms} (\cref{def:simple-rational-terms}). From now on, we will prefer the notation of concatenation maps over the \kl{atomic terms}. For example, we will write
+where $f \odot g$ is syntactic sugar for $(f \times g)\comp \binconcatterm$ and $\hom f$ is syntactic sugar for $f^*\comp\concatterm$, as in the definition of \kl{simple terms} (\cref{def:simple-rational-terms}). From now on, we will prefer the notation of concatenation maps over the \kl{atomic terms}. For example, we will write
 \begin{align*}
 \onetype + A^* \times A \concmap A^* 
 \qquad \text{instead of} \qquad
@@ -49,7 +49,7 @@ The input type of a concatenation map can be seen as a functor, which inputs som
 
 The notion of concatenation maps can be generalised to multiple parameters. An example would be the inverse of $\blockterm$ mentioned in \cref{sec:theory:isomorphism-axioms}, which is of type $A^* \times (B \times A^*)^* \to
 (A+B)^*$. We call such terms \intro{multivariate concatenation maps}.
-For a formal definition, consider a functor $F(A_1, \dots, A_n)$ that inputs $n$ type parameters and outputs a type, and which is built using the type constructors. Such a functor is called \intro{multivariate list-polynomial functor}. For such a functor, we define the \reintro{multivariate concatenation map}:
+For a formal definition, consider a functor $F(A_1, \dots, A_n)$ that inputs $n$ type parameters and outputs a type, and which is built using the type constructors. Such a functor is called a \intro{multivariate list-polynomial functor}. For such a functor, we define the \reintro{multivariate concatenation map}:
 \begin{align*}
 F(A_1,\ldots,A_n) \concmap (A_1 + \cdots + A_n)^*
 \end{align*}

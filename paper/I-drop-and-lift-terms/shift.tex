@@ -210,7 +210,8 @@ We now proceed to the special case of the exchange lemma (\cref{lem:exchange}) w
             \item[One nonempty.] Suppose that $g^{(1)}_i = (1 \comp 1) \comp \leftterm$ and $g^{(2)}_j = (\sndterm\comp{}x) \times (H(\vec h) \comp \concmap) \times (\fstterm\comp{}y) \comp \rightterm$ (the symmetric case is analogous). In this case we have 
             \begin{align*} 
                 ((1 \comp 1) \comp \leftterm) \times ((\sndterm\comp{}x) \times (H(\vec h) \comp \concmap) \times (\fstterm\comp{}y)) \comp \mu \equalbecause{\cref{lem:case-equivalence} and \cref{ax:unit-type}} \\ 
-                (1 \comp []) \times ((\sndterm\comp{}x) \times (H(\vec h) \comp \concmap) \times (\fstterm\comp{}y) \comp \unshiftterm) \comp\binconcatterm \comp \shiftterm \equalbecause{\cref{lem:product-with-empty-list-fst-binconcat}} \\ 
+                (1 \comp []) \times ((\sndterm\comp{}x) \times (H(\vec h) \comp \concmap) \times (\fstterm\comp{}y) \comp \unshiftterm) \\
+                {} \comp\binconcatterm \comp \shiftterm \equalbecause{\cref{lem:product-with-empty-list-fst-binconcat}} \\ 
                 (1 \comp []) \times ((\sndterm\comp{}x) \times (H(\vec h) \comp \concmap) \times (\fstterm\comp{}y) \comp \unshiftterm) \comp \sndterm \comp \shiftterm \equalbecause{naturality of $\sndterm$, \cref{ax:naturality}} \\ 
                 \sndterm \comp (\sndterm\comp{}x) \times (H(\vec h) \comp \concmap) \times (\fstterm\comp{}y) \comp (\unshiftterm \comp \shiftterm) \equalbecause{\cref{lem:uniqueness-of-rebracketings}} \\
                 \sndterm \comp (\sndterm\comp{}x) \times (H(\vec h) \comp \concmap) \times (\fstterm\comp{}y) \comp \rightterm \equalbecause{naturality of associativity} \\ 
@@ -220,7 +221,7 @@ We now proceed to the special case of the exchange lemma (\cref{lem:exchange}) w
 
             \item[Both nonempty.] Suppose that $g^{(1)}_i = (\sndterm\comp{}x_1) \times (H_1(\vec h_1) \comp \concmap) \times (\fstterm\comp{}y_1) \comp \rightterm$ and $g^{(2)}_j = (\sndterm\comp{}x_2) \times (H_2(\vec h_2) \comp \concmap) \times (\fstterm\comp{}y_2) \comp \rightterm$. The construction consists of reassociating products so that the $T$ produced by $y_1$ and the $S$ produced by $x_2$ are combined into one pair $TS$. A sketch of the construction is illustrated on the diagram:
             \[
-            \begin{tikzcd}[column sep = 1cm]
+            \begin{tikzcd}[column sep = 0.6cm]
                 (\bullet X_1) H_1(\vec A_1) (Y_1 \bullet) \times (\bullet X_2) H_2(\vec A_2) (Y_2 \bullet)
                 \ar[r, \dropar, "{g^{(1)}_i \times g^{(2)}_j}"]
                 \ar[d, \liftar, "\cong"]

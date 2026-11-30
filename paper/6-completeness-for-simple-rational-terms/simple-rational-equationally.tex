@@ -34,7 +34,7 @@ We were unable to derive the conjugacy rule directly, but we are able to do this
 
 
 \begin{proof}
-    We use the name \emph{completeness rule} for the first statement, and \emph{conjugacy rule} for the second statement. The rules are proved in parallel by  induction on the nesting depth of the list constructor in the input \kl{type} $A$.    At each step of the induction, we first prove the completeness rule, and then we prove the conjugacy rule. In particular, in presence of the completeness rule at this stage of the induction, the conjugacy rule can also be stated in the stronger form, where the assumption is weakened from provable conjugacy to denotational conjugacy.
+    We use the name \emph{completeness rule} for the first statement, and \emph{conjugacy rule} for the second statement. The rules are proved in parallel by  induction on the nesting depth of the list constructor in the input \kl{type} $A$.    At each step of the induction, we first prove the completeness rule, and then we prove the conjugacy rule. In particular, in the presence of the completeness rule at this stage of the induction, the conjugacy rule can also be stated in the stronger form, where the assumption is weakened from provable conjugacy to denotational conjugacy.
 
     For the completeness rule, we use the same argument as in \cref{thm:conjugacy-completeness}. This argument can be applied, since the reasoning rules \ref{item:congruence-rule}--\ref{item:conjugacy-rule} in the statement of \cref{thm:conjugacy-completeness} have already been proved to be admissible in our equational system, as we now explain. The congruence rule~\ref{item:congruence-rule} is one of the rules of equational reasoning. Rule~\ref{item:concatenation-monoidality-rule} for concatenation monoidality is \cref{lem:concatenation-monoidality}. Rules~\ref{item:constants-copairing} and~\ref{item:distributivity-rule} follow from the equivalence:
         \begin{align*}
@@ -67,7 +67,7 @@ By \cref{lem:conjugacy-fixed-middle-equational}, we deduce that $\hom(x \wdot y)
     Let $k \in \set{1,2,\ldots}$. 
     A term $A \xrightarrow f B^*$ is called \emph{$k$-guarded} if it is either:
         \begin{enumerate}
-        \item \textbf{Constant:} \label{item:provable-constant} a composition of the unique up to equivalence term $A \to \onetype$ with some \kl{value}; or
+        \item \textbf{Constant:} \label{item:provable-constant} a composition of the term $A \to \onetype$ (unique up to equivalence) with some \kl{value}; or
         \item \textbf{Long:} \label{item:guarded} $u \wdot h \wdot v$ for some \kl{values} $u,v$ of length $k$ and a  \kl{simple rational term} $h$.
     \end{enumerate}
 \end{definition}
@@ -93,7 +93,7 @@ From now on, we assume that $A$ and the terms $f$ and $g$ are as in the conclusi
 \end{lemma}
 % lax end
 \begin{proof}
-Decompose $A$ as $E+N$ where $E$ is the coproduct of all summands $A_i$ for which both $f_i$ and $g_i$ are empty,  and $N$ is the coproduct of the remaining summands. Let us write $f_E$ and $g_E$ for the corresponding cases of types $E \to B^*$ and $f_N$ and $g_N$ for the corresponding cases of types $N \to B^*$. The following claim, which is proved in \appref{sec:proof-of-claim:ignore-empty-lists} using the axioms about empty lists (Axioms \ref{ax:concatenation-monoid} and \ref{ax:concatenation-of-empty-lists})  shows that $\hom f$ factors through $\hom f_N$.
+Decompose $A$ as $E+N$ where $E$ is the coproduct of all summands $A_i$ for which both $f_i$ and $g_i$ are empty,  and $N$ is the coproduct of the remaining summands. Let us write $f_E$ and $g_E$ for the corresponding cases of types $E \to B^*$ and $f_N$ and $g_N$ for the corresponding cases of types $N \to B^*$. The following claim, which is proved in \appref{sec:proof-of-claim:ignore-empty-lists} using the axioms about empty lists (Axioms \ref{ax:concatenation-monoid} and \ref{ax:concatenation-of-empty-lists}), shows that $\hom f$ factors through $\hom f_N$.
 
 % lax begin Lax149335.EmptySummands
 \begin{claim} 
@@ -126,13 +126,13 @@ Under this assumption, whenever we apply $\sem{f}$ or $\sem{g}$, at least one le
 \end{lemma}
 % lax end
 \begin{proof}[Proof sketch]
-    The proof is given in \appref{sec:proof-of-bundles}; here we only give a sketch.  For $A = (\onetype + \onetype)^*$ and $k=2$, we use the term $\bundleterm$ from \cref{ax:window} as the inverse. It uses the cyclic group $\mathbb{Z}_2$ to label each element of the input list by the generator, and then uses the $\prefterm$ \kl{atomic term} to compute the prefixes. As a result, the group elements will alternate in a cyclic pattern, and $\blockterm$ is used to split the list into bundles of length $2$. This is extended to arbitrary type $A$ using the \kl{binary alphabet} encodings from \cref{lem:provably-injective-string-representation}. By iterating this procedure, we can obtain $k = 2^i$ for every $i \geq 1$. Of course, this argument needs to be formalised in our equational axiomatisation, which requires a substantial amount of work.
+    The proof is given in \appref{sec:proof-of-bundles}; here we only give a sketch.  For $A = (\onetype + \onetype)^*$ and $k=2$, we use the term $\bundleterm$ from \cref{ax:window} as the inverse. It uses the cyclic group $\mathbb{Z}_2$ to label each element of the input list by the generator, and then uses the $\prefterm$ \kl{atomic term} to compute the prefixes. As a result, the group elements will alternate in a cyclic pattern, and $\blockterm$ is used to split the list into bundles of length $2$. This is extended to an arbitrary type $A$ using the \kl{binary alphabet} encodings from \cref{lem:provably-injective-string-representation}. By iterating this procedure, we can obtain $k = 2^i$ for every $i \geq 1$. Of course, this argument needs to be formalised in our equational axiomatisation, which requires a substantial amount of work.
 \end{proof}
 By \kl{surjectivity}, in order to prove the conclusion of the conjugacy rule, i.e.~that
 \begin{align*}
 \hom f \wdot w \equiv w \wdot \hom g,
 \end{align*}
-it is enough to prove that this conclusion holds when the two sides are precomposed with the \kl{isomorphism} from \cref{lem:bundles}. By using reasoning by cases, it is enough to show that
+it is enough to prove that this conclusion holds when the two sides are precomposed with the \kl{isomorphism} from \cref{lem:bundles}. By reasoning by cases, it is enough to show that
 \begin{align*}
 \hom(f^{\fdot k}) \fdot f^{\fdot i} \wdot w \equiv w \wdot \hom(g^{\fdot k}) \fdot g^{\fdot i}
 \qquad \text{for every $i \in \set{0,\ldots,k-1}$,}
@@ -151,5 +151,5 @@ f^{\fdot k} \equiv w \wdot h_f
 g^{\fdot k} \equiv h_g \wdot w
 \qquad \text{for some simple rational terms $h_f$ and $h_g$.}
 \end{align*}
-Since these two terms have the same nesting depth of the list constructor as $f$ and $g$, we can use the induction hypothesis to conclude that $h_f \equiv h_g$. Therefore, $f^{\fdot k}$ and  $g^{\fdot k}$ must be syntactically $w$-conjugate, and hence we can conclude the proof by \cref{lem:conjugacy-fixed-middle-equational}.
+Since these two terms have the same nesting depth of the list constructor as $f$ and $g$, we can use the completeness rule, which has already been proved at this stage of the induction, to conclude that $h_f \equiv h_g$. Therefore, $f^{\fdot k}$ and  $g^{\fdot k}$ must be syntactically $w$-conjugate, and hence we can conclude the proof by \cref{lem:conjugacy-fixed-middle-equational}.
 \end{proof}

@@ -6,7 +6,7 @@ As explained in \cref{sec:intro}, in order to have an equational axiomatisation,
 \label{sec:atomic-terms-and-combinators}
 % the notion is introduced here, without printing it in italics in the heading
 \phantomintro{atomic terms}%
-Our system of  atomic terms and combinators  is not entirely new, since it can be seen as a  part of a system that was described in~\cite{BojanczykDaviaudKrishna2018}. However, the system from~\cite{BojanczykDaviaudKrishna2018} was designed for a larger class of functions -- the regular functions -- and thus it contained terms representing functions that are not rational (such as string reversal) or combinators that do not preserve rationality (such as pairing of terms). For this reason, we will now carefully isolate the rational fragment of the system from~\cite{BojanczykDaviaudKrishna2018}. At each step of the discussion, we briefly argue about soundness of the system, understood in the sense that all atomic terms represent \kl{rational functions}, and that all combinators preserve rationality. We do this informally here; we refer to lecture notes~\cite[Section C.5.2]{Bojanczyk2026} for a formal treatment.
+Our system of  atomic terms and combinators  is not entirely new, since it can be seen as a  part of a system that was described in~\cite{BojanczykDaviaudKrishna2018}. However, the system from~\cite{BojanczykDaviaudKrishna2018} was designed for a larger class of functions -- the regular functions -- and thus it contained terms representing functions that are not rational (such as string reversal) or combinators that do not preserve rationality (such as pairing of terms). For this reason, we will now carefully isolate the rational fragment of the system from~\cite{BojanczykDaviaudKrishna2018}. At each step of the discussion, we briefly argue about soundness of the system, understood in the sense that all atomic terms represent \kl{rational functions}, and that all combinators preserve rationality. We do this informally here; we refer to the lecture notes~\cite[Section C.5.2]{Bojanczyk2026} for a formal treatment.
 
 \subsubsection{Composition}
 Arguably the most important combinator is  composition of terms: 
@@ -61,7 +61,7 @@ We can assume that $n$-fold coproducts (and products) are right-associated, alth
 
 \subsubsection{Products}
 \label{sec:atomic-for-products}
-We now discuss  \kl{rational terms} that operate on products. Our system for rational terms deviates from the system for regular terms in~\cite{BojanczykDaviaudKrishna2018} when products are concerned. In particular, products in the rational system will be noncommutative, unlike in the regular system. The first \kl{atomic terms} for the product \kl{type} are the projections:
+We now discuss  \kl{rational terms} that operate on products. Our system for rational terms deviates from the system for regular terms in~\cite{BojanczykDaviaudKrishna2018} where products are concerned. In particular, products in the rational system will be noncommutative, unlike in the regular system. The first \kl{atomic terms} for the product \kl{type} are the projections:
 \begin{atomicterm}
     \label{atomic:projections}
 \describeterm{\fstterm} {A \times B}{A}
@@ -157,7 +157,7 @@ which shift brackets in the expected way. These two terms are something of a cur
 
 \subsubsection{Groups}
 \label{sec:atomic-for-groups}
-The system defined so far can only describe a fragment of the \kl{rational functions}, which is the \intro{first-order definable rational functions}~\cite[p.2]{Filiot2016}. In order to escape this fragment, we need an \kl{atomic term} whose \kl{denotation} is not first-order definable (see \cite[C.4]{Bojanczyk2026} for more on this topic). This term  is based on group multiplication. 
+The system defined so far can only describe a fragment of the \kl{rational functions}, namely the \intro{first-order definable rational functions}~\cite[p.~2]{Filiot2016}. In order to escape this fragment, we need an \kl{atomic term} whose \kl{denotation} is not first-order definable (see \cite[Section C.4]{Bojanczyk2026} for more on this topic). This term  is based on group multiplication. 
 Consider a finite group $G$ whose underlying set is a \kl{finite alphabet}. (Every finite group can be obtained this way up to group isomorphism.) For example, the underlying set could be $\onetype + \onetype$, and the group could be the cyclic group of order two.\footnote{Group operations (identity, inverse, and multiplication) are all rational functions, since their domains are finite \kl{types}.} For every such finite group and every type $A$, we have a \intro{prefix multiplication term}:
 \begin{atomicterm}
     \label{atomic:group-cut}
@@ -170,7 +170,7 @@ which is defined as follows: the output list has the same length as the input li
 
 \subsection{Expressive Completeness}
 \label{sec:expressive-completeness}
-We have now described the whole compositional syntax we will use to denote \kl{rational functions}. The complete list of \kl{atomic terms} and combinators is shown on~\cref{fig:atomic-rational-terms}.
+We have now described the whole compositional syntax we will use to denote \kl{rational functions}. The complete list of \kl{atomic terms} and combinators is shown in~\cref{fig:atomic-rational-terms}.
 
 % lax begin Lax149335.Terms
 \begin{definition}[Rational terms]
@@ -181,7 +181,7 @@ We have now described the whole compositional syntax we will use to denote \kl{r
 \AP{}A rational term that does not use the \kl{prefix multiplication term} $\prefterm$ is called an \emph{\intro{aperiodic term}}. Each rational term $f$ represents a rational function $\sem{f}$ of the same \kl{type}, because, as shown earlier in this section, every atomic term is rational and every combinator preserves rationality. 
 % lax end
 
-One can show that all rational functions arise as \kl{denotations} of \kl{simple terms}. This was first proved implicitly in~\cite[Theorems 3.6 and 6.1]{BojanczykDaviaudKrishna2018}. The difference with our system is that the result from~\cite{BojanczykDaviaudKrishna2018} is for a  more powerful system that has nonrational features. However, its part that deals with rational functions does not use any of the nonrational features, although it is not explicitly stated. A formal proof dedicated to the rational fragment can be found in~\cite[Theorem C.5.18]{Bojanczyk2026}.
+One can show that all rational functions arise as \kl{denotations} of \kl{rational terms}. This was first proved implicitly in~\cite[Theorems 3.6 and 6.1]{BojanczykDaviaudKrishna2018}. The difference with our system is that the result from~\cite{BojanczykDaviaudKrishna2018} is for a  more powerful system that has nonrational features. However, its part that deals with rational functions does not use any of the nonrational features, although it is not explicitly stated. A formal proof dedicated to the rational fragment can be found in~\cite[Theorem C.5.18]{Bojanczyk2026}.
 
 % lax begin Lax149335.ExpressiveCompleteness
 \begin{theorem}[{Expressive completeness, \cite[Theorem C.5.18]{Bojanczyk2026}}]\label{thm:atomics-and-combinators-completeness}

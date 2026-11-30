@@ -28,7 +28,7 @@ In this section we prove \cref{lem:exchange}. We will use functorial notation fo
 	\Lift \comp \left( \eithermany{i}{\left( \left( \Drop \comp \delta_1 \right) \times \left( \Drop \comp \delta_2 \right) \right)} \right) &\subseteq \why{induction} \\
 	\Lift \comp \left( \eithermany{i}{\left( \left( \Lift \comp \Drop \right) \times \left( \Lift \comp \Drop \right) \right)} \right) &\subseteq \why{functoriality of $\times$, \cref{ax:functoriality-of-type-constructors}} \\ 
 	\Lift \comp \left( \eithermany{i}{\left( \left( \Lift \times \Lift \right) \comp \left( \Drop \times \Drop \right) \right)} \right) &\subseteq \why{\cref{lem:functoriality-of-either-left}} \\ 
-	\Lift \comp \left( (\Lift \times \Lift) + \dots + (\Lift \times \Lift) \right) \comp \eithermany{i}{\left( \Drop \times \Drop \right)} \subseteq \Lift \comp \Drop.
+	\Lift \comp \left( (\Lift \times \Lift) + \dots + (\Lift \times \Lift) \right) \comp \eithermany{i}{\left( \Drop \times \Drop \right)} &\subseteq \Lift \comp \Drop.
 \end{align*}
 
 \item[List, $\delta = \gamma^*$.] Suppose that $\delta = \gamma^*$. Let $\mathsf{S} = (1 \comp \Value) \cup [\Drop] \cup \Drop^*$. By \cref{lem:drops-with-list-co-domain} we have that every drop term which composes with $\delta$ is in $\Lift \comp \left( F(\mathsf{S}) \comp \concmap \right)$ for some \kl{list-polynomial functor} $F$. We proceed by nested induction on the shape of $F$.

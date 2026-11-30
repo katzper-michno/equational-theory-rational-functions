@@ -183,7 +183,7 @@ Since the outputs $\sem{f_1}(a)$ and $\sem{g_1}(a)$ have the same length by the 
 \begin{align*}
 w_0 \cdot \sem{f_1}(a) = \sem{g_1}(a) \cdot w_0.
 \end{align*}
-This holds for every $a \in A_1$, and hence $\sem{w_0 \cdot f_1} = \sem{g_1 \cdot w_0}$. These are simple rational terms with domain $A_1$, which is strictly simpler than $A$. Therefore, by induction hypothesis, denotational equality implies provable equality. Thus, we have $w_0 \wdot f_1 \equiv g_1 \wdot w_0$. By conjugacy rule, we further have $w_0 \wdot \hom f_1 \equiv \hom g_1 \wdot w_0$. After this replacement, we can strip away $\hom{g_1}$ which appears as a prefix on both sides, and then apply the induction hypothesis in the main induction.
+This holds for every $a \in A_1$, and hence $\sem{w_0 \cdot f_1} = \sem{g_1 \cdot w_0}$. These are simple rational terms with domain $A_1$, which is strictly simpler than $A$. Therefore, by the induction hypothesis, denotational equality implies provable equality. Thus, we have $w_0 \wdot f_1 \equiv g_1 \wdot w_0$. By the conjugacy rule, we further have $w_0 \wdot \hom f_1 \equiv \hom g_1 \wdot w_0$. After this replacement, we can strip away $\hom{g_1}$ which appears as a prefix on both sides, and then apply the induction hypothesis in the main induction.
 \end{proof}
 
 One way of presenting the above theorem is that a simple rational term for a given function is unique up to conjugacy (with rules~\ref{item:congruence-rule}--\ref{item:distributivity-rule} being implicit).
@@ -213,7 +213,7 @@ In \cref{thm:conjugacy-completeness}, we showed that \kl{simple rational terms} 
 \end{theorem}
 % lax end
 
-We do not give  a proof of \cref{thm:simplification-of-rational-terms} here for three reasons: (a) we have not yet defined rational terms; this is done in \cref{sec:syntax}, (b) we will prove a strictly stronger statement in the following sections (\cref{thm:provable-simplification}), and (c) an alternative proof can be obtained by modifying the proof of~\cite[Theorem 3.6]{BojanczykDaviaudKrishna2018}, which itself is based on a result from semigroup theory that is called   the Factorisation Forest Theorem~\cite[Theorem 6.1]{Simon1990}. 
+We do not give  a proof of \cref{thm:simplification-of-rational-terms} here for three reasons: (a) we have not yet defined rational terms (this is done in \cref{sec:syntax}), (b) we will prove a strictly stronger statement in the following sections (\cref{thm:provable-simplification}), and (c) an alternative proof can be obtained by modifying the proof of~\cite[Theorem 3.6]{BojanczykDaviaudKrishna2018}, which itself is based on a result from semigroup theory that is called   the Factorisation Forest Theorem~\cite[Theorem 6.1]{Simon1990}. 
 The theorem is illustrated below, with its conclusion in blue:
 \[
     \forall \; \blue \exists \qquad
